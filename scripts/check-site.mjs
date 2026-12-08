@@ -33,7 +33,8 @@ const requiredFiles = [
   "assets/logos/343-labs.png",
   "assets/logos/icon-collective.png",
   "assets/logos/icon-collective-mark.png",
-  "assets/logos/native-instruments.svg"
+  "assets/logos/native-instruments.svg",
+  "assets/logos/mamas-in-music.svg"
 ];
 
 for (const file of requiredFiles) {

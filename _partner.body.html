@@ -9,7 +9,12 @@
 <main id="main">
   <div class="wrap">
     <section class="usecase-hero landing-hero partner-hero" aria-labelledby="partner-title">
-      <p class="partner-badge">{{copy:hero.eyebrow}}</p>
+      <div class="partner-lockup">
+        <a class="partner-logo-link" href="{{attr:partner.url}}" target="_blank" rel="noopener noreferrer">
+          <img class="partner-logo" src="{{attr:partner.logo}}" alt="{{attr:partner.name}}" width="180" height="45">
+        </a>
+        <p class="partner-badge">{{copy:hero.eyebrow}}</p>
+      </div>
       <h1 id="partner-title">{{copy:hero.heading}}</h1>
       <p class="partner-hook">{{copy:hero.hook}}</p>
       <p class="lede">{{copy:hero.intro}}</p>

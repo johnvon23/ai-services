@@ -2066,9 +2066,43 @@ html.wf-play .hero-brain.is-in img {
 
 /* ---------- unlisted partner landing pages (partners/*.md) ---------- */
 
+.partner-lockup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.35rem;
+  margin: 0 0 1.5rem;
+}
+
+.partner-logo-link {
+  display: inline-flex;
+  align-items: center;
+  padding-right: 1.35rem;
+  border-right: 1px solid var(--hairline);
+  opacity: 0.95;
+  transition: opacity 0.15s ease;
+}
+
+.partner-logo-link:hover { opacity: 1; }
+
+.partner-logo {
+  display: block;
+  height: 2.85rem;
+  width: auto;
+  max-width: 13rem;
+}
+
+@media (max-width: 599px) {
+  .partner-logo-link {
+    padding-right: 0;
+    border-right: none;
+  }
+  .partner-logo { height: 2.4rem; }
+}
+
 .partner-badge {
   display: inline-block;
-  margin: 0 0 1.25rem;
+  margin: 0;
   padding: 0.38rem 0.78rem;
   border: 1px solid color-mix(in srgb, var(--coral) 55%, var(--hairline));
   background: color-mix(in srgb, var(--coral) 10%, var(--panel));
@@ -2126,7 +2160,12 @@ html.wf-play .hero-brain.is-in img {
 <main id="main">
   <div class="wrap">
     <section class="usecase-hero landing-hero partner-hero" aria-labelledby="partner-title">
-      <p class="partner-badge">For Mamas in Music members</p>
+      <div class="partner-lockup">
+        <a class="partner-logo-link" href="https://www.mamasinmusic.org" target="_blank" rel="noopener noreferrer">
+          <img class="partner-logo" src="/assets/logos/mamas-in-music.svg" alt="Mamas in Music" width="180" height="45">
+        </a>
+        <p class="partner-badge">For Mamas in Music members</p>
+      </div>
       <h1 id="partner-title">Get more done in less time. <em>Win back hours for yourself and your family.</em></h1>
       <p class="partner-hook">We’re all hearing a lot about companies using AI to be more productive, but how do you actually use it to save <em>yourself</em> time and money?</p>
       <p class="lede">We’ve put together a special offer for the Mamas in Music community: a free member-only AI package to show you exactly where AI fits into your music business so you can cut the busywork and spend more of your week on your music and your family.</p>

@@ -12,6 +12,15 @@ For Mamas in Music Members | Free AI Strategy & Action Plan | Systems with Judgm
 <!-- copy:page.description -->
 A free member-only AI strategy session, personalized action plan, and follow-up check-in for Mamas in Music members. Save time and money in your music business and win back hours for yourself and your family.
 
+<!-- copy:partner.name -->
+Mamas in Music
+
+<!-- copy:partner.url -->
+https://www.mamasinmusic.org
+
+<!-- copy:partner.logo -->
+/assets/logos/mamas-in-music.svg
+
 <!-- copy:header.tag -->
 A private invitation for Mamas in Music
 

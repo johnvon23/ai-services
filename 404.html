@@ -2075,9 +2075,43 @@ html.wf-play .hero-brain.is-in img {
 
 /* ---------- unlisted partner landing pages (partners/*.md) ---------- */
 
+.partner-lockup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.35rem;
+  margin: 0 0 1.5rem;
+}
+
+.partner-logo-link {
+  display: inline-flex;
+  align-items: center;
+  padding-right: 1.35rem;
+  border-right: 1px solid var(--hairline);
+  opacity: 0.95;
+  transition: opacity 0.15s ease;
+}
+
+.partner-logo-link:hover { opacity: 1; }
+
+.partner-logo {
+  display: block;
+  height: 2.85rem;
+  width: auto;
+  max-width: 13rem;
+}
+
+@media (max-width: 599px) {
+  .partner-logo-link {
+    padding-right: 0;
+    border-right: none;
+  }
+  .partner-logo { height: 2.4rem; }
+}
+
 .partner-badge {
   display: inline-block;
-  margin: 0 0 1.25rem;
+  margin: 0;
   padding: 0.38rem 0.78rem;
   border: 1px solid color-mix(in srgb, var(--coral) 55%, var(--hairline));
   background: color-mix(in srgb, var(--coral) 10%, var(--panel));
