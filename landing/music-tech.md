@@ -142,10 +142,10 @@ Your data stays in your accounts; NDA on request.
 We run systems like these in our own music school and music-tech company.
 
 <!-- copy:proof.stat -->
-30+ tasks
+45 tasks
 
 <!-- copy:proof.stat_body -->
-done every night at Futureproof, so a core team of four runs like a team of twenty.
+run every day at Futureproof, so our team of two gets about 3x as much done.
 
 <!-- copy:proof.john -->
 Founder of Futureproof Music School, where he built Nova, the agent behind those tasks. Ran online education at Icon Collective and Dubspot.

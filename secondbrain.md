@@ -16,7 +16,7 @@ What Is a Company’s Second Brain? Nova, Explained | Systems with Judgment
 A second brain is an AI agent that holds your company’s context, does the recurring work on a schedule, and advises on strategy across the whole organization. Here is ours, from the inside.
 
 <!-- copy:page.share_image_alt -->
-John von Seggern and Tsotne Arbolishvili. AI systems for founders and small teams. 30+ overnight tasks, 3x Icon enrollment, 15K to 60K followers.
+John von Seggern and Tsotne Arbolishvili. AI systems for founders and small teams. 45 daily tasks at Futureproof, 3x Icon enrollment, 15K to 60K followers.
 
 ## Header
 
@@ -44,7 +44,7 @@ Your company’s second brain. *Explained through ours.*
 A second brain is an AI agent that holds your company’s context, does the recurring work on a schedule, and knows what to bring to a person. Ours is called Nova. It runs Futureproof Music School, and this page shows exactly how.
 
 <!-- copy:hero.statement -->
-Nova reads every system the school runs, does thirty-plus jobs a day, repairs its own failures, learns every night, and brings the founder one decision at a time. Four people run like twenty.
+Nova reads every system the school runs, does 45 jobs a day, repairs its own failures, learns every night, and brings the founder one decision at a time. It lets a team of two get about three times as much done.
 
 <!-- copy:hero.image_alt -->
 Icon of a brain seen from above. The left hemisphere is an outline with folds, the right hemisphere is solid with circuit traces and coral nodes, joined by a coral line down the middle.
@@ -73,7 +73,7 @@ Move faster than the competition.
 The recurring work is done before anyone logs in. The team spends its day on what grows the business.
 
 <!-- copy:benefits.item_2.proof -->
-At Futureproof: 30+ jobs done overnight, every night
+At Futureproof: 45 jobs done every day, 30 of them before 9am
 
 <!-- copy:benefits.item_3.heading -->
 Get smarter every night.
@@ -102,7 +102,7 @@ Rules, history, numbers, and who decides what, in files the agent reads before e
 It works on a clock, not on request.
 
 <!-- copy:definition.row_2.body -->
-Nobody has to remember to ask. Thirty-plus jobs run every day on a clock. The team wakes up to finished work.
+Nobody has to remember to ask. Forty-five jobs run every day on a clock. The team wakes up to finished work.
 
 <!-- copy:definition.row_3.heading -->
 It knows what to escalate.
@@ -218,7 +218,7 @@ One file holds the one true number for revenue, churn, and the rest. Nobody re-d
 Skills, on a clock
 
 <!-- copy:anatomy.core.layer_4.body -->
-170-plus named skills. Thirty-plus run daily, the rest weekly or on request.
+170-plus named skills. Forty-five jobs run daily, the rest weekly or on request.
 
 <!-- copy:anatomy.outputs.label -->
 Produces
@@ -242,7 +242,7 @@ Filed, deduplicated, closed when fixed
 Email drafts
 
 <!-- copy:anatomy.outputs.item_3.detail -->
-In the founder’s drafts, never sent
+In the founder’s drafts, when judgment is needed
 
 <!-- copy:anatomy.outputs.item_4.name -->
 Repairs
@@ -274,13 +274,13 @@ Sources in, judgment in the middle, rationed output. The human stays at the end 
 A day in Nova’s life.
 
 <!-- copy:day.log_description -->
-Nova’s daily schedule, Pacific time, from a 2:00am review of the previous day through a 6:30am morning brief, morning smoke tests and error sweeps, a 1:00pm self-heal pass, and an 11:55pm daily note. More than thirty runs every day.
+Nova’s daily schedule, Pacific time, from a 2:00am review of the previous day through a 6:30am morning brief, morning smoke tests and error sweeps, a 1:00pm self-heal pass, and an 11:55pm daily note. Forty-nine runs every day.
 
 <!-- copy:day.range -->
 One weekday, Pacific time
 
 <!-- copy:day.count -->
-30+
+49
 
 <!-- copy:day.count_label -->
 runs every day
@@ -292,58 +292,58 @@ runs every day
 Review yesterday, update memory and rules
 
 <!-- copy:day.log_2.time -->
-3:00am
+2:50am
 
 <!-- copy:day.log_2.task -->
-Build one small automation from what was learned
+Research the next queued topic
 
 <!-- copy:day.log_3.time -->
-3:30am
+3:00am
 
 <!-- copy:day.log_3.task -->
-Workflow bug patrol, safe fixes applied
+Build one small automation from what was learned
 
 <!-- copy:day.log_4.time -->
-4:19am
+3:30am
 
 <!-- copy:day.log_4.task -->
-Code review across every live app
+Workflow bug patrol, safe fixes applied
 
 <!-- copy:day.log_5.time -->
-4:30am
+4:19am
 
 <!-- copy:day.log_5.task -->
-Student health and revenue check
+Code review across every live app
 
 <!-- copy:day.log_6.time -->
-6:20am
+4:30am
 
 <!-- copy:day.log_6.task -->
-Environment canary: credentials, endpoints, drift
+Student health and revenue check
 
 <!-- copy:day.log_7.time -->
-6:30am
+6:20am
 
 <!-- copy:day.log_7.task -->
-Morning brief: what is new, one ask at most
+Environment canary: credentials, endpoints, drift
 
 <!-- copy:day.log_8.time -->
-6:33am
+6:30am
 
 <!-- copy:day.log_8.task -->
-Up to three personal emails, drafted, never sent
+Morning brief: what is new, one ask at most
 
 <!-- copy:day.log_9.time -->
-6:42am
+6:33am
 
 <!-- copy:day.log_9.task -->
-Audio brief, for the drive in
+Student nudges, sent or drafted for review
 
 <!-- copy:day.log_10.time -->
-7:03am
+6:42am
 
 <!-- copy:day.log_10.task -->
-Research crawl: papers, model releases, press
+Audio brief, for the drive in
 
 <!-- copy:day.log_11.time -->
 7:12am
@@ -376,10 +376,10 @@ Sundays: strategy report, weekly essay, team digest. Mondays: exactly one propos
 The team logs in to finished work.
 
 <!-- copy:day.copy.fact_1 -->
-Every job is a named skill with its own instructions and tools. If one fails, the 1:00pm run repairs it and escalates only what a person must do.
+Every job is a named skill with its own instructions and tools. If one fails, a self-heal run at 1:00pm or 9:15pm repairs it and escalates only what a person must do.
 
 <!-- copy:day.copy.fact_2 -->
-Nothing here reaches a customer. Emails are drafts, clips are staged for a person to post, and the founder gets a pointer to a report, not the report.
+Routine messages go out on their own: student nudges, call follow-ups, event invites. Emails that need judgment wait as drafts, clips are approved by a person before they post, and the founder gets a pointer to a report, not the report.
 
 
 ## Principles
@@ -409,10 +409,10 @@ One ask a day.
 Everything else waits in reports. Silence means handled, not forgotten.
 
 <!-- copy:principles.item_4.heading -->
-Drafts, never sends.
+Drafts where judgment matters.
 
 <!-- copy:principles.item_4.body -->
-Every customer email lands as a draft. A person who knows the relationship sends it.
+Routine nudges, follow-ups and invites go out on their own. Anything that depends on the relationship lands as a draft, and a person who knows it sends it.
 
 <!-- copy:principles.item_5.heading -->
 A broken tool stops everything.

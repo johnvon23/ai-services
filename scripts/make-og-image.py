@@ -178,7 +178,7 @@ d.text(
 )
 
 chips = [
-    ("30+", "overnight tasks, every night"),
+    ("45", "tasks run every day"),
     ("3x", "online enrollment at Icon"),
     ("15K to 60K", "followers in 12 months"),
 ]

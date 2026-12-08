@@ -16,7 +16,7 @@ AI Systems for Founders and Small Teams | Systems with Judgment
 AI automation for founders and small teams, from people who run it inside their own music school and music-tech company. Lead follow-up, reporting, support, and admin, built inside the tools you already use.
 
 <!-- copy:page.share_image_alt -->
-John von Seggern and Tsotne Arbolishvili. AI systems for founders and small teams. 30+ overnight tasks, 3x Icon enrollment, 15K to 60K followers.
+John von Seggern and Tsotne Arbolishvili. AI systems for founders and small teams. 45 daily tasks at Futureproof, 3x Icon enrollment, 15K to 60K followers.
 
 <!-- copy:organization.name -->
 Systems with Judgment
@@ -295,7 +295,7 @@ Weekly KPI roll-up
 System we built
 
 <!-- copy:cases.futureproof.heading -->
-A team of four doing the work of twenty.
+A team of two with 3x the productivity.
 
 <!-- copy:cases.futureproof.fact_1 -->
 John built the system inside Futureproof Music School, the music school he founded.
@@ -304,7 +304,7 @@ John built the system inside Futureproof Music School, the music school he found
 Nova handles recurring reporting, monitoring, administrative checks, and other routine operational work before the team logs in.
 
 <!-- copy:cases.futureproof.fact_3 -->
-More than 30 recurring tasks are completed overnight, letting a core team of four operate like a team of twenty.
+Nova runs 45 scheduled tasks every day, which lets a team of two get about three times as much done.
 
 <!-- copy:cases.futureproof.link_label -->
 Learn more about Futureproof’s second brain
@@ -393,7 +393,7 @@ John von Seggern
 Founder, Futureproof Music School
 
 <!-- copy:founders.john.bio_1 -->
-John founded Futureproof Music School, where he built Kadence, an AI music-production tutor, and Nova, an operations agent that lets a core team of four operate like a team of twenty. He has run online education at two of the best-known music production schools: as Director of Online Education he tripled Icon Collective’s online student population over seven-plus years, and he grew Dubspot’s online enrollments by more than 50% (including a complex migration to a new course platform). He also built Point Blank’s online community to 5,000+ members. He was putting AI to work in education years before founding Futureproof: at Icon he built an early chatbot for music production questions and used AI for course creation and student sentiment analysis.
+John founded Futureproof Music School, where he built Kadence, an AI music-production tutor, and Nova, an AI operations assistant that lets a team of two get about three times as much done. He has run online education at two of the best-known music production schools: as Director of Online Education he tripled Icon Collective’s online student population over seven-plus years, and he grew Dubspot’s online enrollments by more than 50% (including a complex migration to a new course platform). He also built Point Blank’s online community to 5,000+ members. He was putting AI to work in education years before founding Futureproof: at Icon he built an early chatbot for music production questions and used AI for course creation and student sentiment analysis.
 
 <!-- copy:founders.john.bio_2 -->
 Earlier, John co-founded Modus Institute, an online school teaching Lean process improvement, and spent six years managing Native Instruments’ North American support team. He wrote the books Ableton Live 6 Power! and Laptop Music Power!, plus the official reference manual for the Massive synthesizer, and has sound design credits on major films including WALL-E. He holds an MA in Ethnomusicology from UC Riverside and a BA in Music from Carleton College.

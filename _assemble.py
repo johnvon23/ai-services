@@ -398,7 +398,7 @@ def main():
         site_name="Systems with Judgment",
         og_image_alt=(
             "John von Seggern and Tsotne Arbolishvili. AI automation for music companies. "
-            "30+ overnight tasks, 3x Icon enrollment, 15K to 60K followers."
+            "45 daily tasks at Futureproof, 3x Icon enrollment, 15K to 60K followers."
         ),
     )
 

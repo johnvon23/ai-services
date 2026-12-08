@@ -156,10 +156,10 @@ We work inside the tools you already use, speak plain English, and tell you hone
 Music industry people building systems we actually run ourselves.
 
 <!-- copy:proof.stat -->
-30+ tasks
+45 tasks
 
 <!-- copy:proof.stat_body -->
-done every night in our own music school, so a small team of four gets the work of twenty done.
+run every day in our own music school, so our team of two gets about 3x as much done.
 
 <!-- copy:proof.john -->
 Founder of Futureproof Music School, former Director of Online Education at Icon Collective, and proud husband of a Mamas in Music member.
