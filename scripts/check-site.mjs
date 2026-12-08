@@ -12,6 +12,9 @@ const requiredFiles = [
   "_landing.body.html",
   "landing/music-tech.md",
   "music-tech.html",
+  "_partner.body.html",
+  "partners/mamas-in-music.md",
+  "mamas-in-music.html",
   "sitemap.xml",
   "site-config.js",
   "vercel.json",
@@ -242,13 +245,14 @@ const usecaseSlugs = [
   "artists-and-managers", "schools-and-education"
 ];
 const landingSlugs = ["music-tech"];
+const partnerSlugs = ["mamas-in-music"];
 
 const bookingPages = [
   ["index.html", html],
   ["press.html", press],
   ["secondbrain.html", secondbrain]
 ];
-for (const slug of [...usecaseSlugs, ...landingSlugs]) {
+for (const slug of [...usecaseSlugs, ...landingSlugs, ...partnerSlugs]) {
   bookingPages.push([`${slug}.html`, await readFile(`${slug}.html`, "utf8")]);
 }
 
@@ -301,6 +305,33 @@ for (const copy of [
   }
 }
 
+// Unlisted partner pages stay out of search results, the sitemap, and homepage navigation.
+for (const slug of partnerSlugs) {
+  const page = await readFile(`${slug}.html`, "utf8");
+  if ((page.match(/<h1(?:\s|>)/g) || []).length !== 1) throw new Error(`Expected one H1: ${slug}`);
+  if (!page.includes('<meta name="robots" content="noindex">')) {
+    throw new Error(`${slug}.html must stay out of search results.`);
+  }
+  if (sitemap.includes(`<loc>https://systemswithjudgment.com/${slug}.html</loc>`)) {
+    throw new Error(`sitemap.xml must not list unlisted partner page ${slug}.html.`);
+  }
+  if (html.includes(`href="/${slug}.html"`)) {
+    throw new Error(`index.html must not link unlisted partner page ${slug}.html.`);
+  }
+}
+
+const mamasInMusic = await readFile("mamas-in-music.html", "utf8");
+for (const copy of [
+  "For Mamas in Music members",
+  "Personalized Action Plan",
+  "Follow-Up Check-In Call",
+  "Exclusive to MiM members, free"
+]) {
+  if (!mamasInMusic.includes(copy)) {
+    throw new Error(`mamas-in-music.html is missing expected member offer copy: ${copy}`);
+  }
+}
+
 // Search: the sitemap lists every public page; the 404 page and the old
 // design snapshot stay out of search results.
 if (!robots.includes("Sitemap: https://systemswithjudgment.com/sitemap.xml")) {
@@ -332,4 +363,4 @@ if (/posthogKey:\s*["']{2}/.test(configSource)) {
   console.warn("Note: analytics is off until a PostHog project key is added to site-config.js.");
 }
 
-console.log("Site checks passed: homepage, press, second brain, 404, six industry pages, the music-tech landing page, sitemap.");
+console.log("Site checks passed: homepage, press, second brain, 404, six industry pages, the music-tech landing page, partner pages, sitemap.");

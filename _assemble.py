@@ -456,10 +456,15 @@ def main():
     # Search engines get every public page, by its canonical address.
     indexed = ["/", "/secondbrain", "/press"]
 
-    # Industry pages (use-cases/*.md) and campaign landing pages (landing/*.md)
-    # share one build: copy from Markdown, layout from their template.
-    page_sets = [("use-cases", "_usecase.body.html"), ("landing", "_landing.body.html")]
-    for folder, template in page_sets:
+    # Industry pages (use-cases/*.md), campaign landing pages (landing/*.md),
+    # and unlisted partner pages (partners/*.md) share one build: copy from
+    # Markdown, layout from their template.
+    page_sets = [
+        ("use-cases", "_usecase.body.html", False),
+        ("landing", "_landing.body.html", False),
+        ("partners", "_partner.body.html", True),
+    ]
+    for folder, template, noindex in page_sets:
         for source in sorted(Path(folder).glob("*.md")):
             page = read_copy(source)
             title = page.raw("page.title")
@@ -474,10 +479,12 @@ def main():
                 }, ensure_ascii=False).replace("</", "<\\/"),
                 site_name="Systems with Judgment",
                 og_image_alt="Systems with Judgment: John von Seggern and Tsotne Arbolishvili",
+                noindex=noindex,
             )
             page.assert_all_used()
             write_or_check(f"{source.stem}.html", html, check_only)
-            indexed.append(path)
+            if not noindex:
+                indexed.append(path)
 
     write_or_check("sitemap.xml", build_sitemap(indexed), check_only)
 

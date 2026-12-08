@@ -117,6 +117,13 @@ follows the PDF's link finds the same page they just read. Edit its copy in
 `landing/music-tech.md` and its layout in `_landing.body.html`. Another
 campaign page is one more Markdown file in `landing/`.
 
+## Unlisted partner landing pages
+
+Private member-offer pages live in `partners/*.md` and use `_partner.body.html`
+(for example, `partners/mamas-in-music.md` builds `/mamas-in-music.html`). They
+carry a `noindex` tag and are excluded from `sitemap.xml` and homepage links so
+they stay link-only.
+
 ## Industry outreach pages
 
 Six short landing pages cover record labels, publishers, distributors, venues

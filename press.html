@@ -1454,6 +1454,12 @@ html.wf-play .growth.is-drawn .growth-label {
   margin-top: 1rem;
 }
 
+.closing-action {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+}
+
 #my-cal-inline-30min {
   display: block;
   width: 100%;
@@ -2075,6 +2081,55 @@ html.wf-play .hero-brain.is-in img {
 .landing-person p { margin: 0; font-size: 0.95rem; color: var(--muted); }
 .landing-person strong { color: var(--ink); font-weight: 600; }
 .landing-more { margin: 1.8rem 0 0; }
+
+/* ---------- unlisted partner landing pages (partners/*.md) ---------- */
+
+.partner-badge {
+  display: inline-block;
+  margin: 0 0 1.25rem;
+  padding: 0.38rem 0.78rem;
+  border: 1px solid color-mix(in srgb, var(--coral) 55%, var(--hairline));
+  background: color-mix(in srgb, var(--coral) 10%, var(--panel));
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+  color: var(--coral);
+}
+
+.partner-hero h1 {
+  font-size: clamp(2.2rem, 4.8vw, 3.6rem);
+  max-width: 48rem;
+}
+
+.partner-hook {
+  margin: 0 0 0.85rem;
+  max-width: 40rem;
+  font-size: clamp(1.15rem, 2vw, 1.38rem);
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--ink);
+}
+
+.partner-hook em {
+  font-style: italic;
+  color: var(--coral);
+}
+
+@media (min-width: 900px) {
+  .steps.steps--three { grid-template-columns: repeat(3, 1fr); }
+}
+
+.steps .step-exclusive {
+  border-color: color-mix(in srgb, var(--coral) 55%, var(--hairline));
+  background: color-mix(in srgb, var(--coral) 6%, var(--panel));
+}
+
+.steps .step-when--accent { color: var(--coral); }
+
+.segment-grid.partner-grid { margin-top: 2rem; }
+@media (min-width: 700px) {
+  .segment-grid.partner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 </style>
 </head>
