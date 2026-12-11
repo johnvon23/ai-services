@@ -18,16 +18,31 @@
       <h1 id="partner-title">{{copy:hero.heading}}</h1>
       <p class="partner-hook">{{copy:hero.hook}}</p>
       <p class="lede">{{copy:hero.intro}}</p>
-      <a class="book" data-book="partner_hero" href="#book">{{copy:cta.primary}}</a>
+      <div class="partner-hero-actions">
+        <a class="book" data-book="partner_hero" href="#book">{{copy:cta.primary}}</a>
+        <a class="partner-alt-link" href="#workshops">{{copy:cta.workshop}}</a>
+      </div>
       <p class="usecase-note">{{copy:hero.note}}</p>
+    </section>
+
+    <section class="landing-section" id="workshops" aria-labelledby="workshop-title">
+      <div class="usecase-section-head"><h2 id="workshop-title">{{copy:workshop.heading}}</h2><p>{{copy:workshop.intro}}</p></div>
+      <ul class="workshop-points">
+        <li>{{copy:workshop.bullet_1}}</li>
+        <li>{{copy:workshop.bullet_2}}</li>
+        <li>{{copy:workshop.bullet_3}}</li>
+      </ul>
+      <div class="segment-grid partner-grid workshop-slots">
+        <article class="segment workshop-slot"><h3>{{copy:workshop.day_label}}</h3><p class="workshop-time">{{copy:workshop.day_when}}</p><p class="workshop-note">{{copy:workshop.when_note}}</p><p class="workshop-tba">{{copy:workshop.register}}</p></article>
+        <article class="segment workshop-slot"><h3>{{copy:workshop.evening_label}}</h3><p class="workshop-time">{{copy:workshop.evening_when}}</p><p class="workshop-note">{{copy:workshop.when_note}}</p><p class="workshop-tba">{{copy:workshop.register}}</p></article>
+      </div>
     </section>
 
     <section class="landing-section" aria-labelledby="offer-title">
       <div class="usecase-section-head"><h2 id="offer-title">{{copy:offer.heading}}</h2><p>{{copy:offer.intro}}</p></div>
-      <ol class="steps steps--three">
+      <ol class="steps steps--two">
         <li><div><h3>{{copy:offer.step_1.heading}}</h3><p class="step-when">{{copy:offer.step_1.when}}</p><p>{{copy:offer.step_1.body}}</p></div></li>
         <li><div><h3>{{copy:offer.step_2.heading}}</h3><p class="step-when">{{copy:offer.step_2.when}}</p><p>{{copy:offer.step_2.body}}</p></div></li>
-        <li class="step-exclusive"><div><h3>{{copy:offer.step_3.heading}}</h3><p class="step-when step-when--accent">{{copy:offer.step_3.when}}</p><p>{{copy:offer.step_3.body}}</p></div></li>
       </ol>
       <div class="section-cta">
         <a class="book" data-book="partner_offer" href="#book">{{copy:cta.offer}}</a>

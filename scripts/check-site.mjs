@@ -324,9 +324,9 @@ for (const slug of partnerSlugs) {
 const mamasInMusic = await readFile("mamas-in-music.html", "utf8");
 for (const copy of [
   "For Mamas in Music members",
-  "Personalized Action Plan",
-  "Follow-Up Check-In Call",
-  "Exclusive to MiM members, free"
+  "Opportunity Map",
+  "free live workshops",
+  "id=\"workshops\""
 ]) {
   if (!mamasInMusic.includes(copy)) {
     throw new Error(`mamas-in-music.html is missing expected member offer copy: ${copy}`);

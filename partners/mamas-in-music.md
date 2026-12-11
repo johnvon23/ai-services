@@ -1,4 +1,4 @@
-# Mamas in Music member offer
+# Mamas in Music partner page
 
 <!--
 Unlisted partner landing page for Mamas in Music members.
@@ -7,10 +7,10 @@ Keep each `copy:` comment in place. Avoid em dashes across all copy.
 -->
 
 <!-- copy:page.title -->
-For Mamas in Music Members | Free AI Strategy & Action Plan | Systems with Judgment
+Free AI Workshops for Mamas in Music | Systems with Judgment
 
 <!-- copy:page.description -->
-A free member-only AI strategy session, personalized action plan, and follow-up check-in for Mamas in Music members. Save time and money in your music business and win back hours for yourself and your family.
+Join a free live AI workshop for the Mamas in Music community, or book a free 30-minute working session and get a written Opportunity Map within 48 hours.
 
 <!-- copy:partner.name -->
 Mamas in Music
@@ -25,13 +25,16 @@ https://www.mamasinmusic.org
 A private invitation for Mamas in Music
 
 <!-- copy:cta.header -->
-Book your free member session
+Book your free session
 
 <!-- copy:cta.primary -->
-Book your free member session
+Book a free 1:1 session
+
+<!-- copy:cta.workshop -->
+See free workshop times
 
 <!-- copy:cta.offer -->
-Claim your free member package
+Book a free working session
 
 ## Hero
 
@@ -45,48 +48,80 @@ Get more done in less time. *Win back hours for yourself and your family.*
 We’re all hearing a lot about companies using AI to be more productive, but how do you actually use it to save *yourself* time and money?
 
 <!-- copy:hero.intro -->
-We’ve put together a special offer for the Mamas in Music community: a free member-only AI package to show you exactly where AI fits into your music business so you can cut the busywork and spend more of your week on your music and your family.
+John von Seggern and Tsotne Arbolishvili here, from Systems with Judgment. You can join one of our free live workshops for the Mamas in Music community, or book a free 30-minute 1:1 session to look at your own business. No tech background required.
 
 <!-- copy:hero.note -->
-Free 30-minute strategy session, custom AI action plan, and a free follow-up check-in. Zero obligation; NDA on request.
+Start with a group workshop if you want a low-commitment look, or go straight to a 1:1 for your own business.
 
-## Member-exclusive offer
+## Free workshops
+
+<!--
+Dates are TBA. When they are set, fill in workshop.day_when and
+workshop.evening_when, add copy:workshop.day_url and copy:workshop.evening_url keys with the sign-up URLs, and switch the TBA line in _partner.body.html back to
+"Sign up free" buttons pointing at those URLs.
+-->
+
+<!-- copy:workshop.heading -->
+Two free live workshops for Mamas in Music
+
+<!-- copy:workshop.intro -->
+We’ll walk through real examples of how to use AI to save time and money in a music business, followed by live Q&A. We’re running the exact same online workshop twice, daytime and evening, so it works around kids and work.
+
+<!-- copy:workshop.bullet_1 -->
+Practical examples of how AI saves time and money in a music business.
+
+<!-- copy:workshop.bullet_2 -->
+An honest look at what works right now and what is just hype.
+
+<!-- copy:workshop.bullet_3 -->
+Answers to your own questions during the live Q&A, in plain English.
+
+<!-- copy:workshop.day_label -->
+Daytime session
+
+<!-- copy:workshop.day_when -->
+Date and time TBA
+
+<!-- copy:workshop.evening_label -->
+Evening session
+
+<!-- copy:workshop.evening_when -->
+Date and time TBA
+
+<!-- copy:workshop.when_note -->
+Free online session. 45 minutes plus live Q&A.
+
+<!-- copy:workshop.register -->
+Sign-up links coming soon.
+
+## One-to-one session
 
 <!-- copy:offer.heading -->
-What you get as a Mamas in Music member.
+Ready to look at your own business?
 
 <!-- copy:offer.intro -->
-All three steps below are completely free.
+Anyone can book our free 30-minute working session and get a written Opportunity Map within 48 hours.
 
 <!-- copy:offer.step_1.heading -->
-AI Strategy Session
+Free working session
 
 <!-- copy:offer.step_1.when -->
-30 minutes, free, no prep needed
+30 minutes with John and Tsotne
 
 <!-- copy:offer.step_1.body -->
-Walk us through your week, the tools you juggle, and what keeps eating your time. Bring the messy version.
+Show up as you are, no prep needed. We’ll look at the tools you already use and talk plainly about where AI can save you time.
 
 <!-- copy:offer.step_2.heading -->
-Personalized Action Plan
+Your Opportunity Map
 
 <!-- copy:offer.step_2.when -->
-Within 48 hours, free
+Written map within 48 hours
 
 <!-- copy:offer.step_2.body -->
-A clear written plan showing where AI can save you the most time and money, including practical tools and DIY wins you can start using right away.
-
-<!-- copy:offer.step_3.heading -->
-Follow-Up Check-In Call
-
-<!-- copy:offer.step_3.when -->
-Exclusive to MiM members, free
-
-<!-- copy:offer.step_3.body -->
-Once you have tried our recommendations, hop back on a free check-in call so we can troubleshoot, fine-tune your setup, or map out what to do next.
+We’ll write up the workflows worth automating in your business, ranked by hours saved, with a build recommendation. Keep it whether or not you ever hire us.
 
 <!-- copy:offer.cta_note -->
-Even if you never hire us to build a thing, you walk away with a clear plan you can put to work immediately.
+No prep needed. No sales pressure. NDA available on request.
 
 ## Why now and where we save you time
 
@@ -173,13 +208,13 @@ See more of our work on the main site
 ## Booking
 
 <!-- copy:closing.eyebrow -->
-Mamas in Music member package
+Work with John and Tsotne
 
 <!-- copy:closing.heading -->
 Grab 30 minutes and get your time back.
 
 <!-- copy:closing.body -->
-Pick a time that works around your schedule. You will meet directly with John and Tsotne, get your personalized AI Action Plan within 48 hours, and have a free follow-up check-in waiting once you put it into action.
+You don’t need a technical background to get your time back. Bring your day-to-day work to a free 30-minute session with John and Tsotne. Within 48 hours, you’ll have a written Opportunity Map you can keep.
 
 <!-- copy:closing.note -->
-Free for Mamas in Music members. No prep needed, no sales pressure, and NDA on request.
+No prep needed, no sales pressure, and NDA on request.
