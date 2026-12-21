@@ -21,7 +21,7 @@ cd _home
 npm ci
 npm run build:live     # builds the page into _home/dist-live/
 npm run check:live
-npm run place:live     # writes ../index.html, replaces ../app/ and ../twins/
+npm run place:live     # the homepage: writes ../index.html, replaces ../app/ and ../twins/
 cd ..
 npm run check
 ```
@@ -34,6 +34,27 @@ https://tsotnetunes.github.io/swj-simple-home-hveotkybd549/versions/).
 The page reads this site's `site-config.js` (the Cal.com event, the PostHog key)
 and sends the same events as the other pages, with the model steps and choices
 in addition (`twin_step_changed`, `answer_selected`).
+
+### The same page at /digital-twin/
+
+`/digital-twin/` is the digital twin page as a page of its own, so the homepage
+can be worked on separately. It is built from `_home/` like the homepage, into
+the folder `digital-twin/`, which holds all it needs: `index.html`, its own
+`app/`, `twins/` and `assets/`. Nothing in that folder changes when the
+homepage is rebuilt and placed. To update it on purpose:
+
+```sh
+cd _home
+npm run build:live && npm run check:live
+npm run place:live -- digital-twin
+cd ..
+npm run check
+```
+
+It is public and in the sitemap, with its own canonical address. While it and
+the homepage show the same page, search engines see the same content at two
+addresses and pick one; that ends when the homepage changes. `_home/live.json`
+lists both pages.
 
 ### The page it replaced, at /classic
 

@@ -8,6 +8,10 @@ const requiredFiles = [
   "app",
   "twins",
   "licenses/liquid-glass-ui.txt",
+  "digital-twin/index.html",
+  "digital-twin/app",
+  "digital-twin/twins",
+  "digital-twin/assets",
   "_home/live.json",
   "_home/package.json",
   "press.html",
@@ -348,7 +352,7 @@ for (const copy of [
 if (!robots.includes("Sitemap: https://systemswithjudgment.com/sitemap.xml")) {
   throw new Error("robots.txt no longer points at the sitemap.");
 }
-const sitemapPaths = ["/", "/secondbrain", "/press", ...[...usecaseSlugs, ...landingSlugs].map(slug => `/${slug}.html`)];
+const sitemapPaths = ["/", "/digital-twin/", "/secondbrain", "/press", ...[...usecaseSlugs, ...landingSlugs].map(slug => `/${slug}.html`)];
 for (const path of sitemapPaths) {
   if (!sitemap.includes(`<loc>https://systemswithjudgment.com${path}</loc>`)) {
     throw new Error(`sitemap.xml is missing ${path}`);
@@ -391,6 +395,44 @@ for (const theme of ["light", "dark"]) {
     throw new Error(`twins/${homepageSlug}-${theme}.webp, the homepage's first picture, is not committed.`);
   });
 }
+// /digital-twin/: the digital twin page as a page of its own, built from _home/
+// like the homepage. Its folder holds all it needs (its own app/, twins/ and
+// assets/), so the homepage can change without changing it. It is public, at
+// its own address, and reads the site's settings one folder up.
+const twinPage = await readFile("digital-twin/index.html", "utf8");
+if (!twinPage.includes('<link rel="canonical" href="https://systemswithjudgment.com/digital-twin/">')) {
+  throw new Error("digital-twin/index.html no longer names https://systemswithjudgment.com/digital-twin/ as its address.");
+}
+if (/noindex/.test(twinPage)) {
+  throw new Error("digital-twin/index.html asks search engines not to keep it.");
+}
+if (twinPage.includes("—")) {
+  throw new Error("digital-twin/index.html contains an em dash.");
+}
+for (const tag of ['id="page-copy"', 'application/ld+json', '"FAQPage"', 'og:image', 'src="../site-config.js"', "Free 30-minute session"]) {
+  if (!twinPage.includes(tag)) throw new Error(`digital-twin/index.html is missing ${tag}; rebuild it from _home/.`);
+}
+const twinPageFiles = [...twinPage.matchAll(/(?:src|href)="\.\/([^"#?]+)"/g)].map(match => match[1]);
+if (!twinPageFiles.some(file => file.startsWith("app/") && file.endsWith(".js"))) {
+  throw new Error("digital-twin/index.html loads no script from its own app/; rebuild it from _home/.");
+}
+for (const file of twinPageFiles) {
+  await access(`digital-twin/${file}`).catch(() => {
+    throw new Error(`digital-twin/index.html asks for ${file}, which is not committed in digital-twin/.`);
+  });
+}
+const twinPageCard = (twinPage.match(/<meta property="og:image" content="https:\/\/systemswithjudgment\.com\/([^"?]+)/) || [])[1];
+if (!twinPageCard) throw new Error("digital-twin/index.html names no share card on this site (og:image).");
+await access(twinPageCard).catch(() => {
+  throw new Error(`The share card of /digital-twin/, ${twinPageCard}, is not committed.`);
+});
+const twinPageSlug = (twinPage.match(/data-version="([^"]+)"/) || [])[1];
+for (const theme of ["light", "dark"]) {
+  await access(`digital-twin/twins/${twinPageSlug}-${theme}.webp`).catch(() => {
+    throw new Error(`digital-twin/twins/${twinPageSlug}-${theme}.webp, the page's first picture, is not committed.`);
+  });
+}
+
 // The page it replaced stays reachable at /classic, out of search results.
 if (!html.includes('<meta name="robots" content="noindex">')) {
   throw new Error("classic.html (the homepage before December 2026) must stay out of search results.");
@@ -419,4 +461,4 @@ if (/posthogKey:\s*["']{2}/.test(configSource)) {
   console.warn("Note: analytics is off until a PostHog project key is added to site-config.js.");
 }
 
-console.log("Site checks passed: the homepage from _home/, /classic, press, second brain, 404, six industry pages, the music-tech landing page, partner pages, sitemap.");
+console.log("Site checks passed: the homepage and /digital-twin/ from _home/, /classic, press, second brain, 404, six industry pages, the music-tech landing page, partner pages, sitemap.");
