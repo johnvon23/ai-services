@@ -1,0 +1,1588 @@
+@import 'tailwindcss';
+
+/* `dark:` follows <html data-theme="dark">, the switch the Liquid Glass UI kit reads too. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* ---------- tokens: light, then dark ---------- */
+
+:root {
+  --color-bg: #ececee;
+  --color-surface: #ffffff;
+  --color-label: #0b0b0c;
+  --color-label-2: #5a5a62;
+  --color-separator: rgba(0, 0, 0, 0.08);
+  --color-separator-strong: rgba(0, 0, 0, 0.14);
+  --color-accent: #ff5a48; /* SWJ coral */
+  --color-accent-text: #b4321f; /* coral dark enough for small text */
+  --shadow-panel: 0 1px 2px rgba(0, 0, 0, 0.04), 0 18px 40px -22px rgba(0, 0, 0, 0.22);
+  --radius-card: 28px;
+  --font-ui: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* The light behind the glass: soft coral, blue and amber on a warm grey. Plain radial
+     gradients, because the kit paints them into what its clear glass bends. */
+  --field-base: #ebe6e8;
+  --field-a: rgba(255, 90, 72, 0.5);
+  --field-b: rgba(50, 145, 255, 0.4);
+  --field-c: rgba(255, 176, 92, 0.36);
+
+  /* What the kit's glass bends where nothing is drawn. */
+  --glass-surface: var(--color-bg);
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --color-bg: #121315;
+  --color-surface: #1b1c1f;
+  --color-label: #f4f4f5;
+  --color-label-2: #a6a7ae;
+  --color-separator: rgba(255, 255, 255, 0.075);
+  --color-separator-strong: rgba(255, 255, 255, 0.14);
+  --color-accent-text: #ff8a7c;
+  --shadow-panel: 0 1px 2px rgba(0, 0, 0, 0.5), 0 18px 40px -22px rgba(0, 0, 0, 0.8);
+  --field-base: #16151a;
+  --field-a: rgba(255, 90, 72, 0.4);
+  --field-b: rgba(50, 145, 255, 0.34);
+  --field-c: rgba(255, 150, 70, 0.2);
+  color-scheme: dark;
+}
+
+/* ---------- page: element defaults sit in the base layer, so the kit's utility classes
+   (a button's text colour, a control's own focus ring) always win over them ---------- */
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-label);
+    font-family: var(--font-ui);
+    font-size: 17px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  /* no single word left alone on a paragraph's last line */
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* ---------- the page's own parts: unlayered on purpose. React puts the kit's own little
+   stylesheet first in <head>, and it opens a `components` layer, so that layer ends up
+   weaker than Tailwind's reset; unlayered rules win whatever the order ---------- */
+
+.shell {
+  width: min(1120px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.narrow {
+  width: min(720px, calc(100% - 32px));
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -64px;
+  z-index: 10;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-label);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ---------- header: lies over the light of the hero ---------- */
+
+.site-header {
+  position: relative;
+  z-index: 2;
+  /* the switch's glass draws a little beyond its box: keep it from widening the page */
+  overflow-x: clip;
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 72px;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 359px) {
+  .header-row {
+    gap: 8px;
+  }
+
+  .brand {
+    font-size: 14px;
+  }
+}
+
+.wordmark::after {
+  content: '_';
+  color: var(--color-accent);
+}
+
+.preview-pill {
+  display: none;
+  padding: 3px 10px;
+  border: 1px solid var(--color-separator-strong);
+  border-radius: 999px;
+  color: var(--color-label-2);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+  font-size: 15px;
+}
+
+.header-cta {
+  display: none;
+}
+
+@media (min-width: 420px) {
+  .preview-pill {
+    display: inline-block;
+  }
+}
+
+@media (min-width: 760px) {
+  .header-cta {
+    display: inline-flex;
+  }
+}
+
+/* the plain switch, only where WebGL2 is missing: the kit's size (64 × 28) and colours */
+.plain-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.plain-switch button {
+  position: relative;
+  width: 64px;
+  height: 28px;
+  border-radius: 999px;
+  background: #c6c5c9;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+[data-theme='dark'] .plain-switch button {
+  background: #34353b;
+}
+
+.plain-switch button[aria-checked='true'] {
+  background: var(--color-accent);
+}
+
+.plain-switch button span {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 38px;
+  height: 24px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 200ms ease;
+}
+
+.plain-switch button[aria-checked='true'] span {
+  transform: translateX(22px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plain-switch button,
+  .plain-switch button span {
+    transition: none;
+  }
+}
+
+/* ---------- hero: the question ---------- */
+
+.hero {
+  position: relative;
+  overflow-x: clip;
+  margin-top: -72px;
+  padding: calc(72px + 56px) 0 88px;
+  background-color: var(--field-base);
+  /* the light fades into the page at the bottom, so the section has no hard edge */
+  background-image:
+    linear-gradient(to bottom, transparent 86%, var(--color-bg)),
+    radial-gradient(44% 58% at 14% 26%, var(--field-a), transparent 72%),
+    radial-gradient(48% 62% at 88% 18%, var(--field-b), transparent 72%),
+    radial-gradient(56% 50% at 60% 92%, var(--field-c), transparent 74%);
+  text-align: center;
+}
+
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero h1 {
+  max-width: 15ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6.4vw, 4.6rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.hero-sub {
+  max-width: 34rem;
+  margin: 20px 0 0;
+  color: var(--color-label-2);
+  font-size: clamp(1.1rem, 2.1vw, 1.3rem);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.hero-question {
+  margin: 44px 0 14px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.hero-tabs {
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.answer-card {
+  width: min(560px, 100%);
+  margin-top: 24px;
+  padding: 28px 28px 24px;
+  border-radius: var(--radius-card);
+  text-align: left;
+}
+
+/* an industry page's line about the tools it works inside */
+.hero-tools {
+  max-width: 30rem;
+  margin: 20px 0 0;
+  color: var(--color-label-2);
+  font-size: 15px;
+  text-wrap: balance;
+}
+
+/* Text that changes with a pick (Swap.jsx): every version lies in the same cell, so the
+   cell is always as tall as the tallest one and nothing under it moves. */
+.swap {
+  display: grid;
+}
+
+.swap-item {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.swap-item:not(.is-current) {
+  visibility: hidden;
+}
+
+.swap-item.is-picked {
+  animation: answer-in 260ms ease-out both;
+}
+
+/* for a screen reader only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.answer-copy h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.answer-copy p {
+  margin: 10px 0 0;
+  font-size: 1.05rem;
+  opacity: 0.82;
+}
+
+.answer-action {
+  margin-top: 22px;
+}
+
+.note {
+  margin: 14px 0 0;
+  font-size: 14px;
+  opacity: 0.75;
+}
+
+@keyframes answer-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .answer-copy.is-picked,
+  .swap-item.is-picked {
+    animation: none;
+  }
+}
+
+/* ---------- sections: plain panels with the glass's geometry ---------- */
+
+.section {
+  padding: 88px 0 0;
+}
+
+.section-title {
+  max-width: 22ch;
+  margin: 0 auto 32px;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.panel {
+  border: 1px solid var(--color-separator);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-panel);
+}
+
+.steps {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 860px) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.step {
+  padding: 28px;
+}
+
+.step-number {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: #0b0b0c;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.step h3 {
+  margin: 18px 0 0;
+  font-size: 1.2rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.step-when {
+  margin: 4px 0 0;
+  color: var(--color-accent-text);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.step p:last-child {
+  margin: 10px 0 0;
+  color: var(--color-label-2);
+}
+
+.proof-grid {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 860px) {
+  .proof-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.stat {
+  display: grid;
+  align-content: center;
+  padding: 32px;
+}
+
+.stat-lead {
+  margin: 0;
+}
+
+.stat-lead strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+/* a result named in words ("The Massive manual") rather than a number */
+.stat-lead strong.is-long {
+  font-size: clamp(2.1rem, 4.4vw, 2.9rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.stat-lead span {
+  display: block;
+  max-width: 26rem;
+  margin-top: 12px;
+  color: var(--color-label-2);
+  font-size: 1.1rem;
+}
+
+/* a version's two further results, under the large one */
+.stat-more {
+  display: grid;
+  gap: 16px;
+  margin: 24px 0 0;
+  padding: 24px 0 0;
+  border-top: 1px solid var(--color-separator);
+  list-style: none;
+}
+
+.stat-more strong {
+  display: block;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.stat-more span {
+  display: block;
+  color: var(--color-label-2);
+  font-size: 15px;
+}
+
+.people {
+  display: grid;
+  align-content: center;
+  gap: 20px;
+  margin: 0;
+  padding: 32px;
+  list-style: none;
+}
+
+.people li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.people img {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 1px solid var(--color-separator);
+}
+
+.people strong {
+  display: block;
+  font-weight: 650;
+}
+
+.people span span {
+  display: block;
+  color: var(--color-label-2);
+  font-size: 15px;
+}
+
+/* the logos, between the first screen and the next section: the hero's light has faded
+   to the page by here, so the band sits on plain ground, pulled up toward the hero */
+.logo-band {
+  /* positioned, so its line of words lies over the hero's last few pixels, not under them */
+  position: relative;
+  margin-top: -36px;
+}
+
+/* on a phone: two tidy columns, not a ragged wrap */
+@media (max-width: 520px) {
+  .logo-band .logos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: center;
+    gap: 22px 16px;
+  }
+}
+
+.logos-label {
+  margin: 0 0 18px;
+  color: var(--color-label-2);
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  text-align: center;
+}
+
+.logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 20px 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.logos img {
+  display: block;
+  width: auto;
+  max-width: 150px;
+  height: 26px;
+  object-fit: contain;
+  opacity: 0.72;
+  /* the logo files are white for the dark live site: black silhouettes here, white in dark */
+  filter: brightness(0);
+}
+
+[data-theme='dark'] .logos img {
+  filter: brightness(0) invert(1);
+  opacity: 0.8;
+}
+
+/* ---------- questions: frosted glass needs light behind it ---------- */
+
+.faq {
+  margin-top: 88px;
+  padding: 88px 0;
+  background-color: var(--field-base);
+  /* colour right behind the tiles, so their glass has something to frost; faded in and out */
+  background-image:
+    linear-gradient(to bottom, var(--color-bg), transparent 24%, transparent 76%, var(--color-bg)),
+    radial-gradient(38% 60% at 28% 66%, var(--field-b), transparent 72%),
+    radial-gradient(38% 60% at 74% 36%, var(--field-a), transparent 72%),
+    radial-gradient(30% 40% at 52% 60%, var(--field-c), transparent 75%);
+}
+
+/* ---------- booking ---------- */
+
+.book {
+  padding-bottom: 96px;
+}
+
+.book-grid {
+  display: grid;
+  gap: 24px;
+}
+
+@media (min-width: 960px) {
+  .book-grid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+    gap: 48px;
+  }
+}
+
+.book-copy .section-title {
+  margin: 0;
+  text-align: left;
+}
+
+.book-copy p {
+  margin: 16px 0 0;
+  color: var(--color-label-2);
+  font-size: 1.1rem;
+}
+
+.book-copy .note {
+  font-size: 14px;
+}
+
+.calendar-panel {
+  overflow: hidden;
+  padding: 8px;
+}
+
+.calendar-frame {
+  min-height: 620px;
+}
+
+.calendar-fallback {
+  display: inline-block;
+  margin: 12px 16px 12px;
+  color: var(--color-label-2);
+  font-size: 15px;
+}
+
+/* ---------- footer ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--color-separator);
+  padding: 28px 0 40px;
+  color: var(--color-label-2);
+  font-size: 14px;
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.footer-row p {
+  margin: 0;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.footer-links a,
+.calendar-fallback {
+  text-decoration: underline;
+  text-decoration-color: var(--color-separator-strong);
+  text-underline-offset: 3px;
+}
+
+.footer-links a:hover,
+.calendar-fallback:hover {
+  color: var(--color-label);
+  text-decoration-color: currentColor;
+}
+
+/* ---------- /versions/: every version side by side ---------- */
+
+.compare {
+  padding: 32px 0 96px;
+}
+
+.compare h1 {
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.compare-sub {
+  max-width: 36rem;
+  margin: 16px 0 0;
+  color: var(--color-label-2);
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+}
+
+.compare-group {
+  margin-top: 56px;
+}
+
+.compare-group h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.6vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.version-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 16px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.version-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  text-decoration: none;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.version-card:hover {
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .version-card {
+    transition: none;
+  }
+
+  .version-card:hover {
+    transform: none;
+  }
+}
+
+/* the picture: the top of the version's page on a phone */
+.version-shot {
+  display: block;
+  aspect-ratio: 390 / 640;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-separator);
+  background: var(--field-base);
+}
+
+.version-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.version-shot .shot-dark,
+[data-theme='dark'] .version-shot .shot-light {
+  display: none;
+}
+
+[data-theme='dark'] .version-shot .shot-dark {
+  display: block;
+}
+
+.version-text {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 20px 20px 24px;
+}
+
+.version-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-label-2);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.version-number {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: #0b0b0c;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.version-headline {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.version-meta {
+  color: var(--color-label-2);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.version-meta b {
+  color: var(--color-label);
+  font-weight: 600;
+}
+
+/* ---------- digital twin pages (/t/<slug>/): white space, and the model in 3D ---------- */
+
+/* the hero's light, turned down to near white: enough colour left for the glass to bend */
+.twin-hero {
+  --field-base: #f4f4f7;
+  --field-a: rgba(255, 90, 72, 0.16);
+  --field-b: rgba(92, 124, 255, 0.15);
+  --field-c: rgba(255, 255, 255, 0.9);
+  padding-bottom: 72px;
+  text-align: left;
+}
+
+[data-theme='dark'] .twin-hero {
+  --field-base: #111215;
+  --field-a: rgba(255, 90, 72, 0.2);
+  --field-b: rgba(92, 124, 255, 0.2);
+  --field-c: rgba(255, 255, 255, 0.03);
+}
+
+.twin-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px 48px;
+}
+
+.twin-intro,
+.twin-ask {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.twin-hero h1 {
+  max-width: 12.5ch;
+  font-size: clamp(2.5rem, 5.4vw, 4.2rem);
+}
+
+/* a starred word in a twin page's heading is coral, not italic */
+.twin-hero h1 em,
+.twin-parts .section-title em {
+  /* large type: the coral itself is dark enough here */
+  color: var(--color-accent);
+  font-style: normal;
+}
+
+.twin-hero .hero-sub {
+  max-width: 30rem;
+  text-wrap: pretty;
+}
+
+.twin-hero .hero-question {
+  margin-top: 8px;
+}
+
+.twin-hero .hero-tabs {
+  justify-content: flex-start;
+}
+
+/* a section's label: a coral dot, then small capitals */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--color-accent);
+}
+
+.eyebrow.is-centered {
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+/* the model: a picture first, then the same thing drawn live over it */
+.twin-stage {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 4 / 3;
+  container-type: inline-size;
+}
+
+.twin-stage canvas,
+.twin-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.twin-stage canvas,
+.twin-poster {
+  /* the floor and its shadow fade out in the last few percent of each side, so the
+     picture has no hard edge and the model itself is left whole */
+  mask-image:
+    linear-gradient(to right, transparent, #000 4%, #000 96%, transparent),
+    linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent);
+  mask-composite: intersect;
+}
+
+.twin-poster {
+  object-fit: contain;
+  transition: opacity 240ms ease;
+}
+
+.twin-stage canvas {
+  opacity: 0;
+  touch-action: pan-y;
+}
+
+.twin-stage.is-live canvas {
+  opacity: 1;
+}
+
+.twin-stage.is-live .twin-poster {
+  opacity: 0;
+}
+
+.twin-tags {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.twin-stage.is-live .twin-tags {
+  opacity: 1;
+}
+
+.twin-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 2px 10px;
+  border: 1px solid var(--color-separator-strong);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  color: var(--color-label);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  will-change: transform;
+}
+
+.twin-tag.is-on {
+  border-color: transparent;
+  background: var(--color-accent);
+  color: #0b0b0c;
+}
+
+/* a small model takes small labels */
+@container (max-width: 480px) {
+  .twin-tag {
+    padding: 1px 8px;
+    font-size: 11.5px;
+  }
+}
+
+@container (max-width: 330px) {
+  .twin-tag {
+    padding: 0 6px;
+    font-size: 10.5px;
+  }
+}
+
+/* centred: the model sits between the headline and the question */
+.layout-center {
+  text-align: center;
+}
+
+.layout-center .twin-intro,
+.layout-center .twin-ask {
+  align-items: center;
+}
+
+.layout-center .hero-sub {
+  text-wrap: balance;
+}
+
+.layout-center .hero-tabs {
+  justify-content: center;
+}
+
+.layout-center h1 {
+  max-width: 14ch;
+}
+
+@media (min-width: 720px) {
+  .layout-center .twin-figure {
+    width: min(900px, 100%);
+    margin: -20px auto -8px;
+  }
+
+  .layout-center .twin-stage {
+    aspect-ratio: 2.1 / 1;
+  }
+}
+
+/* a tablet: the model is wide and low, so the question stays in view */
+@media (min-width: 720px) and (max-width: 979px) {
+  .layout-split .twin-figure,
+  .layout-reverse .twin-figure {
+    width: min(680px, 100%);
+    margin-inline: auto;
+  }
+
+  .layout-split .twin-stage,
+  .layout-reverse .twin-stage {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* side by side: the words in one column, the model in the other */
+@media (min-width: 980px) {
+  .twin-hero {
+    padding-top: calc(72px + 40px);
+  }
+
+  .layout-split .twin-hero-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-areas: 'intro stage' 'ask stage';
+  }
+
+  .layout-reverse .twin-hero-inner {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-areas: 'stage intro' 'stage ask';
+  }
+
+  .layout-split .twin-intro,
+  .layout-reverse .twin-intro {
+    grid-area: intro;
+    align-self: end;
+  }
+
+  .layout-split .twin-ask,
+  .layout-reverse .twin-ask {
+    grid-area: ask;
+  }
+
+  .layout-split .twin-figure,
+  .layout-reverse .twin-figure {
+    grid-area: stage;
+    align-self: center;
+  }
+
+  .layout-split .twin-stage,
+  .layout-reverse .twin-stage {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+/* what the twin is made of */
+.twin-definition {
+  max-width: 40rem;
+  margin: -12px auto 36px;
+  color: var(--color-label-2);
+  font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.twin-part h3 {
+  margin-top: 16px;
+}
+
+.part-mark {
+  display: block;
+  fill: none;
+  stroke: var(--color-label);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.part-mark-accent {
+  stroke: var(--color-accent);
+  stroke-width: 2.2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .twin-poster {
+    transition: none;
+  }
+}
+
+/* the names of the stack's layers, each ending at the left corner of its plate */
+.twin-note {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--color-label-2);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.twin-note::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 3px);
+  width: 5px;
+  height: 1px;
+  background: currentColor;
+}
+
+/* a name centred under its point (the two plates of "let it work") has no tick, and a
+   ground of its own: near the edge of the model it may lie over the corner of its plate */
+.twin-note.is-under {
+  padding: 0 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+}
+
+.twin-note.is-under::after {
+  display: none;
+}
+
+/* on a small model a name may reach over the corner of its plate, so it gets a ground */
+@container (max-width: 480px) {
+  .twin-note {
+    padding: 0 6px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+    font-size: 10.5px;
+  }
+
+  .twin-note::after {
+    display: none;
+  }
+}
+
+/* what the twin does: two more models, which follow the answer picked on the page */
+/* The switch of a model: which of the four things it shows. It sits right under the
+   model, and the choice made is in the coral that thing has on the model. */
+@property --pill-left {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --pill-right {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+.thing-switch {
+  container-type: inline-size;
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.thing-row {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.05);
+  touch-action: manipulation;
+}
+
+[data-theme='dark'] .thing-row {
+  background: rgb(255 255 255 / 0.08);
+}
+
+/* one choice; the three sizes are the kit's own rows (28, 32 and 40 px) */
+.thing-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: #737373;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition: color 160ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.thing-option .thing-mark {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.is-sm .thing-option {
+  height: 28px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+.is-sm .thing-option .thing-mark {
+  width: 14px;
+  height: 14px;
+}
+
+.is-lg .thing-option {
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+[data-theme='dark'] .thing-option {
+  color: #a1a1a1;
+}
+
+@media (hover: hover) {
+  .thing-row > .thing-option:hover {
+    color: #171717;
+  }
+
+  [data-theme='dark'] .thing-row > .thing-option:hover {
+    color: #fff;
+  }
+}
+
+.thing-row > .thing-option:focus-visible {
+  box-shadow: 0 0 0 2px #3291ff;
+}
+
+/* The coral pill: the same row again, in coral with dark words, cut to the choice made.
+   Both sides move the same way, the back one a moment after the front one, so the pill
+   stretches a little toward the choice and settles on it. */
+.thing-pill {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  clip-path: inset(var(--pill-top, 4px) var(--pill-right) var(--pill-bottom, 4px) var(--pill-left) round 999px);
+  pointer-events: none;
+}
+
+.thing-pill .thing-option,
+[data-theme='dark'] .thing-pill .thing-option {
+  color: #16171b;
+  cursor: default;
+}
+
+.thing-pill[data-move='right'] {
+  transition:
+    --pill-right 340ms cubic-bezier(0.32, 0.08, 0.16, 1),
+    --pill-left 340ms cubic-bezier(0.32, 0.08, 0.16, 1) 45ms;
+}
+
+.thing-pill[data-move='left'] {
+  transition:
+    --pill-left 340ms cubic-bezier(0.32, 0.08, 0.16, 1),
+    --pill-right 340ms cubic-bezier(0.32, 0.08, 0.16, 1) 45ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thing-pill[data-move] {
+    transition: none;
+  }
+}
+
+/* On a phone the choices sit closer so the small pictures still fit beside the words;
+   where even that is too wide (a small phone) the words stand alone. */
+@container (max-width: 430px) {
+  .thing-switch .thing-option {
+    padding-inline: 8px;
+    gap: 4px;
+  }
+
+  .job .thing-switch .thing-option {
+    padding-inline: 6px;
+  }
+}
+
+@container (max-width: 342px) {
+  .hero-tabs .thing-mark {
+    display: none;
+  }
+}
+
+@container (max-width: 308px) {
+  .job .thing-mark {
+    display: none;
+  }
+}
+
+.twin-figure .hero-question {
+  margin: 2px 0 10px;
+  text-align: center;
+}
+
+.twin-figure .hero-tabs {
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.job .thing-switch {
+  margin: 2px 0 18px;
+}
+
+.jobs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 860px) {
+  .jobs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+.job {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 12px 28px 26px;
+}
+
+/* the model may use the card's side padding too: its picture has no background */
+.job .twin-stage {
+  width: auto;
+  margin-inline: -16px;
+  aspect-ratio: 16 / 10;
+}
+
+.job .eyebrow {
+  margin: 10px 0 10px;
+  color: var(--color-label-2);
+}
+
+/* room for the longest pair of lines, so the cards do not change height with the pick */
+
+.job-copy h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.job-copy p {
+  margin: 8px 0 0;
+  font-size: 1.02rem;
+  opacity: 0.84;
+}
+
+/* the sentence for the step the model is on (under a card: below a rule) */
+.job-line {
+  margin: 14px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-separator);
+}
+
+.job-line p,
+.twin-caption p {
+  margin: 0;
+  color: var(--color-label-2);
+  font-size: 0.95rem;
+  text-wrap: pretty;
+}
+
+.step-count {
+  margin-right: 8px;
+  color: var(--color-accent-text);
+  font-size: 0.82em;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 480px) {
+  .job {
+    padding: 8px 20px 22px;
+  }
+}
+
+
+/* A model that explains itself in steps: the whole model is the button. Until the first
+   click a small line in its corner says so; after that the model speaks for itself. */
+.twin-turn {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.twin-turn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -4px;
+}
+
+/* The tap mark: a small dot in a ring, in the top corner of every model that can be tapped
+   (the one corner no label, word or caption comes near, at any step or size).
+   Until a model has been tapped once a second ring spreads from it, like a touch; after
+   that the mark stays, quietly. No words. */
+.twin-tap {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid color-mix(in srgb, var(--color-accent) 65%, transparent);
+  border-radius: 999px;
+  opacity: 0.5;
+  transition: opacity 200ms ease, transform 120ms ease;
+}
+
+.twin-tap::before,
+.twin-tap::after {
+  content: '';
+  position: absolute;
+  border-radius: 999px;
+}
+
+.twin-tap::before {
+  inset: 5.5px;
+  background: var(--color-accent);
+}
+
+.twin-tap.is-new,
+.twin-turn:hover .twin-tap,
+.twin-turn:focus-visible .twin-tap {
+  opacity: 1;
+}
+
+.twin-turn:active .twin-tap {
+  transform: scale(0.82);
+}
+
+.twin-tap.is-new::after {
+  inset: -1.5px;
+  border: 1.5px solid var(--color-accent);
+  animation: tap-ring 2.2s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+
+@keyframes tap-ring {
+  0% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+
+  65%,
+  100% {
+    opacity: 0;
+    transform: scale(2.3);
+  }
+}
+
+/* the words a step writes on the model: plain notes, not buttons */
+.twin-word {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--color-bg) 78%, transparent);
+  color: var(--color-accent-text);
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.twin-note {
+  transition: opacity 120ms linear;
+}
+
+/* the model and the sentence under it */
+.twin-figure {
+  min-width: 0;
+}
+
+.twin-caption {
+  max-width: 34rem;
+  margin: 4px auto 0;
+  text-align: center;
+}
+
+@container (max-width: 480px) {
+  .twin-word {
+    font-size: 10.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .twin-tap.is-new::after {
+    animation: none;
+    opacity: 0;
+  }
+}

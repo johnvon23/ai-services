@@ -4,6 +4,12 @@ const requiredFiles = [
   "index.md",
   "secondbrain.md",
   "index.html",
+  "classic.html",
+  "app",
+  "twins",
+  "licenses/liquid-glass-ui.txt",
+  "_home/live.json",
+  "_home/package.json",
   "press.html",
   "secondbrain.html",
   "404.html",
@@ -41,7 +47,11 @@ for (const file of requiredFiles) {
   await access(file);
 }
 
-const html = await readFile("index.html", "utf8");
+// The homepage (index.html) is the page built from _home/. The page built from
+// index.md was the homepage before it and lives at /classic: `html` is that page,
+// and the checks written for it below still hold it to its copy.
+const homepage = await readFile("index.html", "utf8");
+const html = await readFile("classic.html", "utf8");
 const markdown = await readFile("index.md", "utf8");
 const press = await readFile("press.html", "utf8");
 const secondbrain = await readFile("secondbrain.html", "utf8");
@@ -55,7 +65,7 @@ const configSource = await readFile("site-config.js", "utf8");
 const vercelConfig = JSON.parse(await readFile("vercel.json", "utf8"));
 
 const mainPages = [
-  ["index.html", html],
+  ["classic.html", html],
   ["press.html", press],
   ["secondbrain.html", secondbrain],
   ["404.html", notFound]
@@ -103,7 +113,7 @@ const requiredCopy = [
 ];
 
 if (!markdown.includes("<!-- copy:hero.heading -->")) {
-  throw new Error("index.md is no longer the homepage copy source.");
+  throw new Error("index.md is no longer the copy source of the /classic page.");
 }
 
 const secondbrainMarkdown = await readFile("secondbrain.md", "utf8");
@@ -249,7 +259,7 @@ const landingSlugs = ["music-tech"];
 const partnerSlugs = ["mamas-in-music"];
 
 const bookingPages = [
-  ["index.html", html],
+  ["classic.html", html],
   ["press.html", press],
   ["secondbrain.html", secondbrain]
 ];
@@ -316,8 +326,8 @@ for (const slug of partnerSlugs) {
   if (sitemap.includes(`<loc>https://systemswithjudgment.com/${slug}.html</loc>`)) {
     throw new Error(`sitemap.xml must not list unlisted partner page ${slug}.html.`);
   }
-  if (html.includes(`href="/${slug}.html"`)) {
-    throw new Error(`index.html must not link unlisted partner page ${slug}.html.`);
+  if (html.includes(`href="/${slug}.html"`) || homepage.includes(`/${slug}.html`)) {
+    throw new Error(`The homepage and /classic must not link unlisted partner page ${slug}.html.`);
   }
 }
 
@@ -344,6 +354,45 @@ for (const path of sitemapPaths) {
     throw new Error(`sitemap.xml is missing ${path}`);
   }
 }
+// The homepage: built from _home/ and committed here (see "The homepage" in
+// README.md). It is the one page at "/", search engines may keep it, it books
+// the same Cal.com event through site-config.js, and every file it asks for
+// is committed with it.
+if (!homepage.includes('<link rel="canonical" href="https://systemswithjudgment.com/">')) {
+  throw new Error("index.html no longer names https://systemswithjudgment.com/ as its address.");
+}
+if (/noindex/.test(homepage)) {
+  throw new Error("index.html (the homepage) asks search engines not to keep it.");
+}
+if (homepage.includes("—")) {
+  throw new Error("index.html contains an em dash.");
+}
+for (const tag of ['id="page-copy"', 'application/ld+json', '"FAQPage"', 'og:image', 'src="./site-config.js"', "Free 30-minute session"]) {
+  if (!homepage.includes(tag)) throw new Error(`index.html (the homepage) is missing ${tag}; rebuild it from _home/.`);
+}
+const homepageFiles = [...homepage.matchAll(/(?:src|href)="\.\/([^"#?]+)"/g)].map(match => match[1]);
+if (!homepageFiles.some(file => file.startsWith("app/") && file.endsWith(".js"))) {
+  throw new Error("index.html (the homepage) loads no script from app/; rebuild it from _home/.");
+}
+for (const file of homepageFiles) {
+  await access(file).catch(() => {
+    throw new Error(`index.html asks for ${file}, which is not committed; run the steps in "The homepage" in README.md.`);
+  });
+}
+const homepageSlug = (homepage.match(/data-version="([^"]+)"/) || [])[1];
+for (const theme of ["light", "dark"]) {
+  await access(`twins/${homepageSlug}-${theme}.webp`).catch(() => {
+    throw new Error(`twins/${homepageSlug}-${theme}.webp, the homepage's first picture, is not committed.`);
+  });
+}
+// The page it replaced stays reachable at /classic, out of search results.
+if (!html.includes('<meta name="robots" content="noindex">')) {
+  throw new Error("classic.html (the homepage before December 2026) must stay out of search results.");
+}
+if (sitemap.includes("<loc>https://systemswithjudgment.com/classic</loc>")) {
+  throw new Error("sitemap.xml must not list /classic.");
+}
+
 const oldDesign = await readFile("index-b.html", "utf8");
 if (!oldDesign.includes('<meta name="robots" content="noindex">')) {
   throw new Error("index-b.html (the old design snapshot) must stay out of search results.");
@@ -364,4 +413,4 @@ if (/posthogKey:\s*["']{2}/.test(configSource)) {
   console.warn("Note: analytics is off until a PostHog project key is added to site-config.js.");
 }
 
-console.log("Site checks passed: homepage, press, second brain, 404, six industry pages, the music-tech landing page, partner pages, sitemap.");
+console.log("Site checks passed: the homepage from _home/, /classic, press, second brain, 404, six industry pages, the music-tech landing page, partner pages, sitemap.");
