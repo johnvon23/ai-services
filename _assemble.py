@@ -459,8 +459,8 @@ def main():
     write_or_check("404.html", not_found_html, check_only)
 
     # Search engines get every public page, by its canonical address. "/" is the
-    # homepage built from _home/.
-    indexed = ["/", "/secondbrain", "/press"]
+    # homepage built from _home/, and "/digital-twin/" a page built from it too.
+    indexed = ["/", "/digital-twin/", "/secondbrain", "/press"]
 
     # Industry pages (use-cases/*.md), campaign landing pages (landing/*.md),
     # and unlisted partner pages (partners/*.md) share one build: copy from
