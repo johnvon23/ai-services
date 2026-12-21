@@ -379,6 +379,12 @@ for (const file of homepageFiles) {
     throw new Error(`index.html asks for ${file}, which is not committed; run the steps in "The homepage" in README.md.`);
   });
 }
+// Its share card is its own (the other pages share assets/og-image.png), and is committed.
+const homepageCard = (homepage.match(/<meta property="og:image" content="https:\/\/systemswithjudgment\.com\/([^"?]+)/) || [])[1];
+if (!homepageCard) throw new Error("index.html (the homepage) names no share card on this site (og:image).");
+await access(homepageCard).catch(() => {
+  throw new Error(`The homepage's share card ${homepageCard} is not committed; run the steps in "The homepage" in README.md.`);
+});
 const homepageSlug = (homepage.match(/data-version="([^"]+)"/) || [])[1];
 for (const theme of ["light", "dark"]) {
   await access(`twins/${homepageSlug}-${theme}.webp`).catch(() => {
