@@ -369,17 +369,22 @@ def main():
         raise SystemExit(f"Unknown argument: {unknown_args[0]}")
     check_only = "--check" in sys.argv[1:]
 
+    # The homepage (index.html) is not built here any more: it is the page built
+    # from _home/ (see "The homepage" in README.md). The page built from index.md
+    # was the homepage until December 2026 and stays at /classic, out of search
+    # results, so there is one homepage for search engines.
     copy = read_copy("index.md")
     home_body = fill_template("_page.body.html", copy)
     home_jsonld = build_homepage_jsonld(copy)
     home_html = render_html(
         title=copy.raw("page.title"),
         description=copy.raw("page.description"),
-        path="/",
+        path="/classic",
         body=home_body,
         structured_data=home_jsonld,
         site_name=copy.raw("organization.name"),
         og_image_alt=copy.raw("page.share_image_alt"),
+        noindex=True,
     )
     copy.assert_all_used()
 
@@ -448,12 +453,13 @@ def main():
         noindex=True,
     )
 
-    write_or_check("index.html", home_html, check_only)
+    write_or_check("classic.html", home_html, check_only)
     write_or_check("press.html", press_html, check_only)
     write_or_check("secondbrain.html", secondbrain_html, check_only)
     write_or_check("404.html", not_found_html, check_only)
 
-    # Search engines get every public page, by its canonical address.
+    # Search engines get every public page, by its canonical address. "/" is the
+    # homepage built from _home/.
     indexed = ["/", "/secondbrain", "/press"]
 
     # Industry pages (use-cases/*.md), campaign landing pages (landing/*.md),
