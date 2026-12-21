@@ -138,8 +138,14 @@ fail, so change `scripts/check-site.mjs` in the same commit.
 
 ## Social share card
 
-`assets/og-image.png` is generated, not hand-drawn. Regenerate it after any
-brand change:
+The homepage has its own card, `assets/og-home-1.png`: its headline, the line
+under it and its first 3D model. It is drawn in `_home/` (`npm run card`), named
+in `_home/live.json`, and placed here with the homepage. To change it, give it a
+new file name there (`og-home-2.png`), since platforms keep a card by its
+address; `_home/README.md` has the steps.
+
+Every other page shares `assets/og-image.png`, which is generated, not
+hand-drawn. Regenerate it after any brand change:
 
 ```sh
 python3 scripts/make-og-image.py
