@@ -4,16 +4,18 @@ A static landing page for John von Seggern and Tsotne Arbolishvili’s AI system
 
 ## The homepage
 
-Since December 2026 the homepage (`index.html`, at `/`) is the digital twin page:
-"Create a digital twin of your music business", with three 3D models. It is not
-built by `_assemble.py`. Its source is in `_home/` (React, Vite, Tailwind and the
-Liquid Glass UI kit; GitHub Pages does not serve a folder whose name starts with
-`_`), and the built page is committed here: `index.html`, its script and
-stylesheet in `app/`, the models' first pictures in `twins/`, a few images in
-`assets/`, and the kit's licence in `licenses/`.
+The homepage (`index.html`, at `/`) speaks to the owner of any small business:
+"Hand your busywork to AI. Keep the final say.", with a 3D model of a small shop,
+the apps an owner already has, and an ordinary day in four examples to try. (From
+December 20 to 21, 2026 it was the digital twin page, which now has an address of
+its own, below.) It is not built by `_assemble.py`. Its source is in `_home/`
+(React, Vite, Tailwind and the Liquid Glass UI kit; GitHub Pages does not serve a
+folder whose name starts with `_`), and the built page is committed here:
+`index.html`, its script and stylesheet in `app/`, the model's first pictures in
+`twins/`, a few images in `assets/`, and the kit's licence in `licenses/`.
 
-To change it, edit its words in `_home/content/twins/04-twin-all.md` (the same
-`copy:` comments as `index.md`; words it does not set come from
+To change it, edit its words in `_home/content/homepage/01-small-business.md` (the
+same `copy:` comments as `index.md`; words it does not set come from
 `_home/content/home.md`), or its code in `_home/src/`, then:
 
 ```sh
@@ -35,13 +37,19 @@ The page reads this site's `site-config.js` (the Cal.com event, the PostHog key)
 and sends the same events as the other pages, with the model steps and choices
 in addition (`twin_step_changed`, `answer_selected`).
 
-### The same page at /digital-twin/
+### The digital twin page, at /digital-twin/
 
-`/digital-twin/` is the digital twin page as a page of its own, so the homepage
-can be worked on separately. It is built from `_home/` like the homepage, into
-the folder `digital-twin/`, which holds all it needs: `index.html`, its own
-`app/`, `twins/` and `assets/`. Nothing in that folder changes when the
-homepage is rebuilt and placed. To update it on purpose:
+`/digital-twin/` is "Create a digital twin of your music business". It takes the
+place of the second brain page: what `/secondbrain` says about Nova is there in
+the twin's own words (what a twin does that a chatbot does not, one real day of
+ours, what is inside, the limits it works within). No footer links to
+`/secondbrain` any more, and the site checks keep it so; the page itself is still
+at its address and in the sitemap.
+
+Its words are in `_home/content/twins/04-twin-all.md`. It is built from `_home/`
+like the homepage, into the folder `digital-twin/`, which holds all it needs:
+`index.html`, its own `app/`, `twins/` and `assets/`. Nothing in that folder
+changes when the homepage is rebuilt and placed. To update it on purpose:
 
 ```sh
 cd _home
@@ -51,12 +59,11 @@ cd ..
 npm run check
 ```
 
-It is public and in the sitemap, with its own canonical address. While it and
-the homepage show the same page, search engines see the same content at two
-addresses and pick one; that ends when the homepage changes. `_home/live.json`
-lists both pages.
+It is public and in the sitemap, with its own canonical address.
+`_home/live.json` lists both pages. A change to the code both share
+(`_home/src/`) reaches each page only when that page is placed.
 
-### The page it replaced, at /classic
+### The homepage before both, at /classic
 
 The homepage until December 2026 ("AI systems for founders and small teams") is
 still built from `index.md` and `_page.body.html`, now as `classic.html`
@@ -152,18 +159,19 @@ canonical address, share card and structured data as plain HTML.
 `npm run check` requires a few exact strings of the /classic page: the H1, the
 button label "Free 30-minute session", several section headings and the NDA
 sentence. For the homepage it checks that the built page is the public one at
-`/` and that every file it asks for is committed. It also
+`/` and that every file it asks for is committed. It fails when a footer links to
+the second brain page. It also
 fails on text under 13px, spaced capitals or a blinking animation in
 `_page.css`. Rewording a required string on GitHub makes the deploy workflow
 fail, so change `scripts/check-site.mjs` in the same commit.
 
 ## Social share card
 
-The homepage has its own card, `assets/og-home-1.png`: its headline, the line
-under it and its first 3D model. It is drawn in `_home/` (`npm run card`), named
-in `_home/live.json`, and placed here with the homepage. To change it, give it a
-new file name there (`og-home-2.png`), since platforms keep a card by its
-address; `_home/README.md` has the steps.
+The homepage has its own card, `assets/og-home-2.png`: its headline, the line
+under it and its 3D model. `/digital-twin/` has `assets/og-home-1.png`. They are
+drawn in `_home/` (`npm run card`), named in `_home/live.json`, and placed here
+with the pages. To change one, give it a new file name there (`og-home-3.png`),
+since platforms keep a card by its address; `_home/README.md` has the steps.
 
 Every other page shares `assets/og-image.png`, which is generated, not
 hand-drawn. Regenerate it after any brand change:

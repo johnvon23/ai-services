@@ -513,9 +513,6 @@ Best for founders and small teams with recurring work and too many dashboards to
 <!-- copy:footer.tagline_suffix -->
 AI systems for founders and small teams
 
-<!-- copy:footer.secondbrain_link -->
-What is a second brain?
-
 <!-- copy:footer.john_link -->
 John on LinkedIn
 
