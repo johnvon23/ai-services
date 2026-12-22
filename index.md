@@ -527,9 +527,6 @@ Best for founders and small teams with recurring work and systems that don’t q
 <!-- copy:footer.tagline -->
 Systems with Judgment. AI systems for founders and small teams.
 
-<!-- copy:footer.secondbrain_link -->
-What is a second brain?
-
 <!-- copy:footer.john_link -->
 John on LinkedIn
 

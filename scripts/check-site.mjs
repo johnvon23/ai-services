@@ -1,4 +1,4 @@
-import { access, readFile } from "node:fs/promises";
+import { access, readdir, readFile } from "node:fs/promises";
 
 const requiredFiles = [
   "index.md",
@@ -177,9 +177,23 @@ if (!html.includes("<h1>AI systems for founders and small teams</h1>")) {
   throw new Error("Home H1 is no longer “AI systems for founders and small teams”.");
 }
 
-for (const [name, source] of mainPages) {
-  if (!source.includes('href="/secondbrain"')) {
-    throw new Error(`Footer link to /secondbrain is missing from ${name}`);
+// No footer links to the second brain page any more: /digital-twin/ has taken its place
+// (December 2026). The homepage and /digital-twin/ are drawn by their scripts, so for those
+// two the scripts are read.
+const footerPages = [...mainPages];
+for (const slug of ["record-labels", "publishers", "distributors", "venues-and-promoters", "artists-and-managers", "schools-and-education", "music-tech", "mamas-in-music"]) {
+  footerPages.push([`${slug}.html`, await readFile(`${slug}.html`, "utf8")]);
+}
+for (const [name, source] of footerPages) {
+  const footer = source.slice(source.lastIndexOf("<footer"), source.lastIndexOf("</footer>"));
+  if (!footer) throw new Error(`${name} has no footer.`);
+  if (/second\s?brain/i.test(footer)) throw new Error(`The footer of ${name} links to the second brain page again.`);
+}
+for (const folder of ["app", "digital-twin/app"]) {
+  for (const file of (await readdir(folder)).filter(name => name.endsWith(".js"))) {
+    if ((await readFile(`${folder}/${file}`, "utf8")).includes("/secondbrain")) {
+      throw new Error(`${folder}/${file} links to the second brain page again; rebuild it from _home/.`);
+    }
   }
 }
 
