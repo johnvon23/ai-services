@@ -1,6 +1,10 @@
 # Second brain page copy
 
 <!--
+This page is not shown now. Since December 24, 2026 its address, /secondbrain, sends
+visitors to /digital-twin/, whose words are in _home/content/twins/04-twin-all.md. The
+steps to bring this page back are in README.md ("The digital twin page").
+
 Edit the text below, then run `npm run build` to regenerate `secondbrain.html`.
 Keep each `copy:` comment in place: it tells the build where that text belongs.
 The paragraph beneath it is the editable value and may wrap across lines.

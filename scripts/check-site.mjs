@@ -71,7 +71,6 @@ const vercelConfig = JSON.parse(await readFile("vercel.json", "utf8"));
 const mainPages = [
   ["classic.html", html],
   ["press.html", press],
-  ["secondbrain.html", secondbrain],
   ["404.html", notFound]
 ];
 
@@ -118,11 +117,6 @@ const requiredCopy = [
 
 if (!markdown.includes("<!-- copy:hero.heading -->")) {
   throw new Error("index.md is no longer the copy source of the /classic page.");
-}
-
-const secondbrainMarkdown = await readFile("secondbrain.md", "utf8");
-if (!secondbrainMarkdown.includes("<!-- copy:hero.heading -->")) {
-  throw new Error("secondbrain.md is no longer the second brain copy source.");
 }
 
 for (const copy of requiredCopy) {
@@ -177,9 +171,27 @@ if (!html.includes("<h1>AI systems for founders and small teams</h1>")) {
   throw new Error("Home H1 is no longer “AI systems for founders and small teams”.");
 }
 
-// No footer links to the second brain page any more: /digital-twin/ has taken its place
-// (December 2026). The homepage and /digital-twin/ are drawn by their scripts, so for those
-// two the scripts are read.
+// /digital-twin/ has taken the place of the second brain page (December 2026), and
+// /secondbrain sends visitors there (FORWARDS in _assemble.py): before the page is drawn,
+// with the rest of the address, and without scripts too. To bring the page back, take its
+// line out of FORWARDS and take this check out.
+for (const tag of [
+  '<link rel="canonical" href="https://systemswithjudgment.com/digital-twin/">',
+  'location.replace("/digital-twin/" + location.search + location.hash)',
+  '<noscript><meta http-equiv="refresh" content="0; url=/digital-twin/"></noscript>',
+  '<a href="/digital-twin/">'
+]) {
+  if (!secondbrain.includes(tag)) throw new Error(`secondbrain.html no longer sends visitors to /digital-twin/: ${tag} is missing.`);
+}
+if (/noindex/.test(secondbrain)) {
+  throw new Error("secondbrain.html must not say noindex: search engines have to follow it to /digital-twin/.");
+}
+if (sitemap.includes("<loc>https://systemswithjudgment.com/secondbrain</loc>")) {
+  throw new Error("sitemap.xml must not list /secondbrain, which only sends visitors on.");
+}
+
+// So no page links to the old address, and no footer speaks of a second brain. The homepage
+// and /digital-twin/ are drawn by their scripts, so for those two the scripts are read.
 const footerPages = [...mainPages];
 for (const slug of ["record-labels", "publishers", "distributors", "venues-and-promoters", "artists-and-managers", "schools-and-education", "music-tech", "mamas-in-music"]) {
   footerPages.push([`${slug}.html`, await readFile(`${slug}.html`, "utf8")]);
@@ -188,6 +200,7 @@ for (const [name, source] of footerPages) {
   const footer = source.slice(source.lastIndexOf("<footer"), source.lastIndexOf("</footer>"));
   if (!footer) throw new Error(`${name} has no footer.`);
   if (/second\s?brain/i.test(footer)) throw new Error(`The footer of ${name} links to the second brain page again.`);
+  if (/href="[^"]*\/secondbrain/.test(source)) throw new Error(`${name} links to /secondbrain, which only sends visitors on; link to /digital-twin/.`);
 }
 for (const folder of ["app", "digital-twin/app"]) {
   for (const file of (await readdir(folder)).filter(name => name.endsWith(".js"))) {
@@ -212,27 +225,6 @@ const requiredPressCopy = [
 for (const copy of requiredPressCopy) {
   if (!press.includes(copy)) {
     throw new Error(`Missing required press page copy: ${copy}`);
-  }
-}
-
-const requiredSecondBrainCopy = [
-  "Your company’s second brain.",
-  "Explained through ours.",
-  "A chatbot answers. A second brain works.",
-  "What it does for a company.",
-  "class=\"hero-brain\"",
-  "Nova, from the inside.",
-  "A day in Nova’s life.",
-  "The rules that make it trustworthy.",
-  "What Nova can’t do.",
-  "How we’d build yours.",
-  "my-cal-inline-30min",
-  "\"@type\": \"Article\""
-];
-
-for (const copy of requiredSecondBrainCopy) {
-  if (!secondbrain.includes(copy)) {
-    throw new Error(`Missing required second brain page copy: ${copy}`);
   }
 }
 
@@ -278,8 +270,7 @@ const partnerSlugs = ["mamas-in-music"];
 
 const bookingPages = [
   ["classic.html", html],
-  ["press.html", press],
-  ["secondbrain.html", secondbrain]
+  ["press.html", press]
 ];
 for (const slug of [...usecaseSlugs, ...landingSlugs, ...partnerSlugs]) {
   bookingPages.push([`${slug}.html`, await readFile(`${slug}.html`, "utf8")]);
@@ -366,7 +357,7 @@ for (const copy of [
 if (!robots.includes("Sitemap: https://systemswithjudgment.com/sitemap.xml")) {
   throw new Error("robots.txt no longer points at the sitemap.");
 }
-const sitemapPaths = ["/", "/digital-twin/", "/secondbrain", "/press", ...[...usecaseSlugs, ...landingSlugs].map(slug => `/${slug}.html`)];
+const sitemapPaths = ["/", "/digital-twin/", "/press", ...[...usecaseSlugs, ...landingSlugs].map(slug => `/${slug}.html`)];
 for (const path of sitemapPaths) {
   if (!sitemap.includes(`<loc>https://systemswithjudgment.com${path}</loc>`)) {
     throw new Error(`sitemap.xml is missing ${path}`);
@@ -475,4 +466,4 @@ if (/posthogKey:\s*["']{2}/.test(configSource)) {
   console.warn("Note: analytics is off until a PostHog project key is added to site-config.js.");
 }
 
-console.log("Site checks passed: the homepage and /digital-twin/ from _home/, /classic, press, second brain, 404, six industry pages, the music-tech landing page, partner pages, sitemap.");
+console.log("Site checks passed: the homepage and /digital-twin/ from _home/, /classic, press, the forward from /secondbrain, 404, six industry pages, the music-tech landing page, partner pages, sitemap.");

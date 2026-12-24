@@ -42,9 +42,16 @@ in addition (`twin_step_changed`, `answer_selected`).
 `/digital-twin/` is "Create a digital twin of your music business". It takes the
 place of the second brain page: what `/secondbrain` says about Nova is there in
 the twin's own words (what a twin does that a chatbot does not, one real day of
-ours, what is inside, the limits it works within). No footer links to
-`/secondbrain` any more, and the site checks keep it so; the page itself is still
-at its address and in the sitemap.
+ours, what is inside, the limits it works within).
+
+Since December 24, 2026 `/secondbrain` sends visitors on to `/digital-twin/`, with
+the rest of the address (`#book`, `?utm_source=...`). GitHub Pages cannot answer
+with a redirect, so `secondbrain.html` is a small page that does it at once; it is
+not in the sitemap, and the site checks fail when a page links to the old address.
+The list of such addresses is `FORWARDS` in `_assemble.py`. The second brain page's
+words (`secondbrain.md`) and template (`_secondbrain.body.html`) are still here: to
+bring it back, take its line out of `FORWARDS`, take the check for it out of
+`scripts/check-site.mjs`, and run `npm run build`.
 
 Its words are in `_home/content/twins/04-twin-all.md`. It is built from `_home/`
 like the homepage, into the folder `digital-twin/`, which holds all it needs:
@@ -90,13 +97,13 @@ npm run dev
 
 Then open `http://localhost:3000`.
 
-Edit `index.md` to change any text of the /classic page and `secondbrain.md` to
-change the second brain page, then run `npm run build` to regenerate
-`classic.html` and `secondbrain.html`. (The homepage has its own steps, above.) Keep the `copy:` comments in place; the paragraph below each
-comment is the editable value. Markdown emphasis such as `*this*` is supported.
+Edit `index.md` to change any text of the /classic page, then run `npm run build`
+to regenerate `classic.html`. (The homepage and /digital-twin/ have their own steps,
+above.) Keep the `copy:` comments in place; the paragraph below each comment is the
+editable value. Markdown emphasis such as `*this*` is supported.
 
 For layout or behavior changes, edit `_page.body.html` (the /classic template),
-`_secondbrain.body.html` (second brain template), `_page.css`, or `_page.js`.
+`_page.css`, or `_page.js`.
 The press page is hand-written HTML in `_press.body.html`, and the 404 page in
 `_404.body.html`. Run `npm run build` after any of these changes. All pages
 share one inlined stylesheet and script, assembled by `_assemble.py`. A
@@ -107,22 +114,22 @@ template can pull in a shared fragment with `{{include:_file.html}}`.
 
 The live site is **GitHub Pages**, serving the `main` branch as committed
 (`CNAME` points `systemswithjudgment.com` at it). Pages are served as flat
-files, so `press.html` answers at `/press` and `secondbrain.html` at
-`/secondbrain`. `vercel.json` is kept for a possible Vercel move but is not what
+files, so `press.html` answers at `/press` and `classic.html` at
+`/classic`. `vercel.json` is kept for a possible Vercel move but is not what
 serves the site today.
 
 Every push to `main` runs `.github/workflows/build-pages.yml`, which rebuilds
 every page (including `404.html`, which GitHub Pages shows for any missing
 address) and `sitemap.xml` from the Markdown copy, runs the checks, and commits
-the result back to `main` if it differs. So editing `index.md` or
-`secondbrain.md` on GitHub and committing is enough to deploy a copy change;
+the result back to `main` if it differs. So editing `index.md` or a page in
+`use-cases/` on GitHub and committing is enough to deploy a copy change;
 running `npm run build` locally first just makes the bot commit a no-op. The
 workflow does not rebuild the homepage: see "The homepage" above.
 
 ## Booking
 
 Every page that books ends with the same Cal.com calendar (`#book`): the
-homepage, /secondbrain, /press, the industry pages and the landing page. The
+homepage, /digital-twin/, /press, the industry pages and the landing page. The
 embed code lives once, in `_booking.html`, exactly as Cal.com supplies it,
 together with the "Open the calendar in a new tab" link. To change the event,
 paste Cal.com's new embed code there and update `bookingUrl` in
