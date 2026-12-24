@@ -307,7 +307,7 @@ Nova handles recurring reporting, monitoring, administrative checks, and other r
 Nova runs 45 scheduled tasks every day, which lets a team of two get about three times as much done.
 
 <!-- copy:cases.futureproof.link_label -->
-Learn more about Futureproof’s second brain
+See Futureproof’s digital twin at work
 
 ### 343 Labs
 

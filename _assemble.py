@@ -12,6 +12,17 @@ INCLUDE_PLACEHOLDER = re.compile(r"\{\{include:([A-Za-z0-9_.-]+)\}\}")
 EMPHASIS = re.compile(r"(?<!\*)\*([^*\n]+)\*(?!\*)")
 FAQ_QUESTION = re.compile(r"^faq\.question_(\d+)$")
 
+# Addresses that only send visitors on to another page. To bring a page back, take its
+# line out here and run `npm run build`: its copy and template are still in the repository.
+FORWARDS = {
+    # Since December 24, 2026: /digital-twin/ says what the second brain page said.
+    "/secondbrain": "/digital-twin/",
+}
+SHARE_CARD = re.compile(
+    r'<title>[^<]*</title>'
+    r'|<meta (?:name="(?:description|twitter:[a-z:]+)"|property="og:[a-z:_]+")[^>]*>'
+)
+
 
 class PageCopy:
     def __init__(self, values, path):
@@ -349,6 +360,61 @@ def render_html(
 """
 
 
+def render_forward(target):
+    """The page at an address that has moved.
+
+    GitHub Pages cannot answer with a redirect, so the page itself sends the visitor on,
+    before it is drawn. The rest of the address goes with them (#book, ?utm_source=...),
+    and the Back button still leads to where they came from. Without scripts the refresh
+    does it; it is in a <noscript> because the two together race, and the refresh, which
+    drops the rest of the address, can win. The canonical address and the share card are
+    those of the new page, for search engines and for links shared earlier.
+    """
+    new_page = Path(target.strip("/"), "index.html").read_text(encoding="utf8")
+    card = "\n".join(SHARE_CARD.findall(new_page))
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="{SITE_URL}{target}">
+<script>location.replace("{target}" + location.search + location.hash)</script>
+<noscript><meta http-equiv="refresh" content="0; url={target}"></noscript>
+{card}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root {{ color-scheme: light dark; }}
+/* only a visitor who is still here after a moment sees the words */
+body {{ margin: 20vh auto 0; max-width: 34ch; padding: 0 20px; font: 17px/1.5 system-ui, sans-serif; text-align: center; opacity: 0; animation: late 0s 1.5s forwards; }}
+@keyframes late {{ to {{ opacity: 1; }} }}
+</style>
+</head>
+<body>
+<p>This page has moved. <a href="{target}">Go to the new page</a></p>
+</body>
+</html>
+"""
+
+
+def build_secondbrain():
+    """The second brain page: shown only when its address does not forward (FORWARDS)."""
+    copy = read_copy("secondbrain.md")
+    title = copy.raw("page.title")
+    description = copy.raw("page.description")
+    html = render_html(
+        title=title,
+        description=description,
+        path="/secondbrain",
+        body=fill_template("_secondbrain.body.html", copy),
+        structured_data=build_secondbrain_jsonld(title, description),
+        site_name=copy.raw("organization.name"),
+        og_image_alt=copy.raw("page.share_image_alt"),
+    )
+    copy.assert_all_used()
+    return html
+
+
 def write_or_check(path, html, check_only):
     output = Path(path)
     if check_only:
@@ -407,22 +473,10 @@ def main():
         ),
     )
 
-    secondbrain_copy = read_copy("secondbrain.md")
-    secondbrain_title = secondbrain_copy.raw("page.title")
-    secondbrain_description = secondbrain_copy.raw("page.description")
-    secondbrain_body = fill_template("_secondbrain.body.html", secondbrain_copy)
-    secondbrain_html = render_html(
-        title=secondbrain_title,
-        description=secondbrain_description,
-        path="/secondbrain",
-        body=secondbrain_body,
-        structured_data=build_secondbrain_jsonld(
-            secondbrain_title, secondbrain_description
-        ),
-        site_name=secondbrain_copy.raw("organization.name"),
-        og_image_alt=secondbrain_copy.raw("page.share_image_alt"),
-    )
-    secondbrain_copy.assert_all_used()
+    if "/secondbrain" in FORWARDS:
+        secondbrain_html = render_forward(FORWARDS["/secondbrain"])
+    else:
+        secondbrain_html = build_secondbrain()
 
     # GitHub Pages serves 404.html for any address that does not exist.
     not_found_html = render_html(
@@ -460,7 +514,9 @@ def main():
 
     # Search engines get every public page, by its canonical address. "/" is the
     # homepage built from _home/, and "/digital-twin/" a page built from it too.
-    indexed = ["/", "/digital-twin/", "/secondbrain", "/press"]
+    # An address that forwards is not a page.
+    public = ["/", "/digital-twin/", "/secondbrain", "/press"]
+    indexed = [path for path in public if path not in FORWARDS]
 
     # Industry pages (use-cases/*.md), campaign landing pages (landing/*.md),
     # and unlisted partner pages (partners/*.md) share one build: copy from
